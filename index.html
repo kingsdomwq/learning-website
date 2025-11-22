@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaggle 学习之旅 - 从入门到进阶</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-chart-line"></i>
+            <span>Kaggle 学习之旅</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-section="home">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="#roadmap" class="nav-link" data-section="roadmap">
+                <i class="fas fa-road"></i> 学习路线
+            </a>
+            <a href="#daily" class="nav-link" data-section="daily">
+                <i class="fas fa-calendar-day"></i> 每日计划
+            </a>
+            <a href="#knowledge" class="nav-link" data-section="knowledge">
+                <i class="fas fa-book"></i> 知识库
+            </a>
+            <a href="#progress" class="nav-link" data-section="progress">
+                <i class="fas fa-chart-bar"></i> 进度追踪
+            </a>
+        </div>
+        <div class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 首页 -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>🚀 开启你的 Kaggle 之旅</h1>
+                    <p class="hero-subtitle">从零基础到比赛高手，系统化学习数据科学与机器学习</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">60</span>
+                            <span class="stat-label">天学习计划</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">核心模块</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">实战项目</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="showSection('roadmap')">
+                        <i class="fas fa-play"></i> 开始学习
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-medal"></i>
+                        <span>Competitions</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-database"></i>
+                        <span>Datasets</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-code"></i>
+                        <span>Notebooks</span>
+                    </div>
+                    <div class="floating-card card-4">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Courses</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速启动指南 -->
+            <div class="quick-start">
+                <h2><i class="fas fa-rocket"></i> 快速启动指南</h2>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>注册 Kaggle 账号</h3>
+                            <p>访问 <a href="https://www.kaggle.com" target="_blank">kaggle.com</a> 并完成注册</p>
+                            <ul>
+                                <li>使用 Google 账号快速注册</li>
+                                <li>完善个人资料</li>
+                                <li>设置头像和简介</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>熟悉平台功能</h3>
+                            <p>探索 Kaggle 的四大核心功能</p>
+                            <ul>
+                                <li><strong>Competitions</strong> - 数据科学比赛</li>
+                                <li><strong>Datasets</strong> - 公开数据集</li>
+                                <li><strong>Code</strong> - Notebook 代码</li>
+                                <li><strong>Discussions</strong> - 社区讨论</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>完成入门课程</h3>
+                            <p>Kaggle Learn 提供免费课程</p>
+                            <ul>
+                                <li>Python 基础</li>
+                                <li>Pandas 数据处理</li>
+                                <li>机器学习入门</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>参加入门比赛</h3>
+                            <p>从经典比赛开始实践</p>
+                            <ul>
+                                <li>Titanic - 生存预测</li>
+                                <li>House Prices - 房价预测</li>
+                                <li>Digit Recognizer - 手写识别</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 学习路线 -->
+        <section id="roadmap" class="section">
+            <h2 class="section-title"><i class="fas fa-road"></i> 学习路线图</h2>
+
+            <div class="roadmap-container">
+                <!-- 阶段1：基础入门 -->
+                <div class="roadmap-phase">
+                    <div class="phase-header beginner">
+                        <span class="phase-badge">第1-2周</span>
+                        <h3>🌱 基础入门</h3>
+                        <p>建立数据科学基础</p>
+                    </div>
+                    <div class="phase-content">
+                        <div class="milestone" data-id="m1">
+                            <input type="checkbox" id="milestone1" onchange="updateMilestone('m1', this.checked)">
+                            <label for="milestone1">
+                                <span class="milestone-title">Python 编程基础</span>
+                                <span class="milestone-time">3-4天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>变量、数据类型、运算符</li>
+                                    <li>条件语句、循环</li>
+                                    <li>函数、列表、字典</li>
+                                    <li>文件操作</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m2">
+                            <input type="checkbox" id="milestone2" onchange="updateMilestone('m2', this.checked)">
+                            <label for="milestone2">
+                                <span class="milestone-title">NumPy 数值计算</span>
+                                <span class="milestone-time">2-3天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>数组创建与操作</li>
+                                    <li>数组运算与广播</li>
+                                    <li>索引与切片</li>
+                                    <li>常用数学函数</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m3">
+                            <input type="checkbox" id="milestone3" onchange="updateMilestone('m3', this.checked)">
+                            <label for="milestone3">
+                                <span class="milestone-title">Pandas 数据处理</span>
+                                <span class="milestone-time">4-5天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>DataFrame 与 Series</li>
+                                    <li>数据读取与保存</li>
+                                    <li>数据清洗与处理</li>
+                                    <li>分组聚合操作</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m4">
+                            <input type="checkbox" id="milestone4" onchange="updateMilestone('m4', this.checked)">
+                            <label for="milestone4">
+                                <span class="milestone-title">数据可视化</span>
+                                <span class="milestone-time">2-3天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>Matplotlib 基础绑图</li>
+                                    <li>Seaborn 统计图表</li>
+                                    <li>常用图表类型</li>
+                                    <li>图表美化技巧</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 阶段2：机器学习基础 -->
+                <div class="roadmap-phase">
+                    <div class="phase-header intermediate">
+                        <span class="phase-badge">第3-4周</span>
+                        <h3>🔬 机器学习基础</h3>
+                        <p>掌握核心算法原理</p>
+                    </div>
+                    <div class="phase-content">
+                        <div class="milestone" data-id="m5">
+                            <input type="checkbox" id="milestone5" onchange="updateMilestone('m5', this.checked)">
+                            <label for="milestone5">
+                                <span class="milestone-title">机器学习概念</span>
+                                <span class="milestone-time">2天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>监督/非监督/强化学习</li>
+                                    <li>训练集/验证集/测试集</li>
+                                    <li>过拟合与欠拟合</li>
+                                    <li>评估指标介绍</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m6">
+                            <input type="checkbox" id="milestone6" onchange="updateMilestone('m6', this.checked)">
+                            <label for="milestone6">
+                                <span class="milestone-title">回归算法</span>
+                                <span class="milestone-time">3天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>线性回归原理</li>
+                                    <li>多项式回归</li>
+                                    <li>正则化（Ridge/Lasso）</li>
+                                    <li>回归评估指标</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m7">
+                            <input type="checkbox" id="milestone7" onchange="updateMilestone('m7', this.checked)">
+                            <label for="milestone7">
+                                <span class="milestone-title">分类算法</span>
+                                <span class="milestone-time">4天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>逻辑回归</li>
+                                    <li>决策树</li>
+                                    <li>K近邻（KNN）</li>
+                                    <li>支持向量机（SVM）</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m8">
+                            <input type="checkbox" id="milestone8" onchange="updateMilestone('m8', this.checked)">
+                            <label for="milestone8">
+                                <span class="milestone-title">模型评估与调优</span>
+                                <span class="milestone-time">3天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>交叉验证</li>
+                                    <li>混淆矩阵</li>
+                                    <li>ROC/AUC 曲线</li>
+                                    <li>网格搜索调参</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 阶段3：实战进阶 -->
+                <div class="roadmap-phase">
+                    <div class="phase-header advanced">
+                        <span class="phase-badge">第5-6周</span>
+                        <h3>⚡ 实战进阶</h3>
+                        <p>高级技巧与比赛实战</p>
+                    </div>
+                    <div class="phase-content">
+                        <div class="milestone" data-id="m9">
+                            <input type="checkbox" id="milestone9" onchange="updateMilestone('m9', this.checked)">
+                            <label for="milestone9">
+                                <span class="milestone-title">集成学习</span>
+                                <span class="milestone-time">4天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>随机森林</li>
+                                    <li>Gradient Boosting</li>
+                                    <li>XGBoost</li>
+                                    <li>LightGBM / CatBoost</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m10">
+                            <input type="checkbox" id="milestone10" onchange="updateMilestone('m10', this.checked)">
+                            <label for="milestone10">
+                                <span class="milestone-title">特征工程</span>
+                                <span class="milestone-time">4天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>缺失值处理</li>
+                                    <li>特征编码（One-Hot/Label）</li>
+                                    <li>特征选择</li>
+                                    <li>特征创建与组合</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m11">
+                            <input type="checkbox" id="milestone11" onchange="updateMilestone('m11', this.checked)">
+                            <label for="milestone11">
+                                <span class="milestone-title">比赛策略</span>
+                                <span class="milestone-time">3天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>EDA 探索性分析</li>
+                                    <li>Baseline 建立</li>
+                                    <li>模型融合技巧</li>
+                                    <li>提交策略</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m12">
+                            <input type="checkbox" id="milestone12" onchange="updateMilestone('m12', this.checked)">
+                            <label for="milestone12">
+                                <span class="milestone-title">实战比赛</span>
+                                <span class="milestone-time">持续</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>参加 Getting Started 比赛</li>
+                                    <li>阅读 Top Solution</li>
+                                    <li>Fork 优秀 Notebook</li>
+                                    <li>积累比赛经验</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 阶段4：深度学习 -->
+                <div class="roadmap-phase">
+                    <div class="phase-header expert">
+                        <span class="phase-badge">第7-8周</span>
+                        <h3>🧠 深度学习</h3>
+                        <p>神经网络与深度模型</p>
+                    </div>
+                    <div class="phase-content">
+                        <div class="milestone" data-id="m13">
+                            <input type="checkbox" id="milestone13" onchange="updateMilestone('m13', this.checked)">
+                            <label for="milestone13">
+                                <span class="milestone-title">神经网络基础</span>
+                                <span class="milestone-time">4天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>感知机与激活函数</li>
+                                    <li>前向传播与反向传播</li>
+                                    <li>损失函数与优化器</li>
+                                    <li>PyTorch/TensorFlow 入门</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m14">
+                            <input type="checkbox" id="milestone14" onchange="updateMilestone('m14', this.checked)">
+                            <label for="milestone14">
+                                <span class="milestone-title">CNN 图像处理</span>
+                                <span class="milestone-time">5天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>卷积与池化</li>
+                                    <li>经典网络架构</li>
+                                    <li>迁移学习</li>
+                                    <li>图像分类实战</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-id="m15">
+                            <input type="checkbox" id="milestone15" onchange="updateMilestone('m15', this.checked)">
+                            <label for="milestone15">
+                                <span class="milestone-title">NLP 自然语言处理</span>
+                                <span class="milestone-time">5天</span>
+                            </label>
+                            <div class="milestone-details">
+                                <ul>
+                                    <li>文本预处理</li>
+                                    <li>词嵌入（Word2Vec）</li>
+                                    <li>RNN/LSTM</li>
+                                    <li>Transformer/BERT</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 每日计划 -->
+        <section id="daily" class="section">
+            <h2 class="section-title"><i class="fas fa-calendar-day"></i> 每日学习计划</h2>
+
+            <div class="daily-container">
+                <div class="week-selector">
+                    <button class="week-btn active" data-week="1">第1周</button>
+                    <button class="week-btn" data-week="2">第2周</button>
+                    <button class="week-btn" data-week="3">第3周</button>
+                    <button class="week-btn" data-week="4">第4周</button>
+                    <button class="week-btn" data-week="5">第5周</button>
+                    <button class="week-btn" data-week="6">第6周</button>
+                    <button class="week-btn" data-week="7">第7周</button>
+                    <button class="week-btn" data-week="8">第8周</button>
+                </div>
+
+                <div class="daily-plans" id="dailyPlans">
+                    <!-- 动态生成每日计划 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 知识库 -->
+        <section id="knowledge" class="section">
+            <h2 class="section-title"><i class="fas fa-book"></i> 知识库</h2>
+
+            <div class="knowledge-container">
+                <div class="knowledge-sidebar">
+                    <div class="knowledge-category active" data-category="python">
+                        <i class="fab fa-python"></i>
+                        <span>Python 基础</span>
+                    </div>
+                    <div class="knowledge-category" data-category="pandas">
+                        <i class="fas fa-table"></i>
+                        <span>Pandas</span>
+                    </div>
+                    <div class="knowledge-category" data-category="sklearn">
+                        <i class="fas fa-cogs"></i>
+                        <span>Scikit-learn</span>
+                    </div>
+                    <div class="knowledge-category" data-category="visualization">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>数据可视化</span>
+                    </div>
+                    <div class="knowledge-category" data-category="ml">
+                        <i class="fas fa-brain"></i>
+                        <span>机器学习</span>
+                    </div>
+                    <div class="knowledge-category" data-category="feature">
+                        <i class="fas fa-magic"></i>
+                        <span>特征工程</span>
+                    </div>
+                    <div class="knowledge-category" data-category="ensemble">
+                        <i class="fas fa-layer-group"></i>
+                        <span>集成学习</span>
+                    </div>
+                    <div class="knowledge-category" data-category="tips">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>比赛技巧</span>
+                    </div>
+                </div>
+
+                <div class="knowledge-content" id="knowledgeContent">
+                    <!-- 动态生成知识内容 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 进度追踪 -->
+        <section id="progress" class="section">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> 学习进度追踪</h2>
+
+            <div class="progress-container">
+                <div class="progress-overview">
+                    <div class="progress-card total">
+                        <div class="progress-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="progress-ring-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="progress-ring-fill" cx="50" cy="50" r="45" id="totalProgress"></circle>
+                            </svg>
+                            <span class="progress-percent" id="totalPercent">0%</span>
+                        </div>
+                        <h3>总体进度</h3>
+                        <p><span id="completedMilestones">0</span> / <span id="totalMilestones">15</span> 里程碑</p>
+                    </div>
+
+                    <div class="progress-card streak">
+                        <div class="streak-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3>连续学习</h3>
+                        <p><span id="streakDays">0</span> 天</p>
+                        <small>坚持就是胜利！</small>
+                    </div>
+
+                    <div class="progress-card time">
+                        <div class="time-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>学习时长</h3>
+                        <p><span id="totalHours">0</span> 小时</p>
+                        <small>本周: <span id="weekHours">0</span> 小时</small>
+                    </div>
+                </div>
+
+                <div class="progress-details">
+                    <div class="phase-progress">
+                        <h3>各阶段完成度</h3>
+                        <div class="phase-bars">
+                            <div class="phase-bar">
+                                <div class="phase-info">
+                                    <span>🌱 基础入门</span>
+                                    <span id="phase1Percent">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill beginner" id="phase1Bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="phase-bar">
+                                <div class="phase-info">
+                                    <span>🔬 机器学习基础</span>
+                                    <span id="phase2Percent">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill intermediate" id="phase2Bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="phase-bar">
+                                <div class="phase-info">
+                                    <span>⚡ 实战进阶</span>
+                                    <span id="phase3Percent">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill advanced" id="phase3Bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="phase-bar">
+                                <div class="phase-info">
+                                    <span>🧠 深度学习</span>
+                                    <span id="phase4Percent">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill expert" id="phase4Bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-log">
+                        <h3>学习日志</h3>
+                        <div class="log-actions">
+                            <button class="btn btn-primary" onclick="logStudyTime()">
+                                <i class="fas fa-plus"></i> 记录学习
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetProgress()">
+                                <i class="fas fa-redo"></i> 重置进度
+                            </button>
+                        </div>
+                        <div class="log-list" id="activityLog">
+                            <!-- 动态生成活动日志 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements">
+                    <h3>🏆 成就徽章</h3>
+                    <div class="achievement-grid">
+                        <div class="achievement" id="ach-first-step" data-title="第一步" data-desc="开始你的学习之旅">
+                            <i class="fas fa-shoe-prints"></i>
+                            <span>第一步</span>
+                        </div>
+                        <div class="achievement" id="ach-python-master" data-title="Python 入门" data-desc="完成Python基础学习">
+                            <i class="fab fa-python"></i>
+                            <span>Python入门</span>
+                        </div>
+                        <div class="achievement" id="ach-data-explorer" data-title="数据探索者" data-desc="掌握Pandas数据处理">
+                            <i class="fas fa-search"></i>
+                            <span>数据探索者</span>
+                        </div>
+                        <div class="achievement" id="ach-ml-beginner" data-title="ML新手" data-desc="完成机器学习基础">
+                            <i class="fas fa-robot"></i>
+                            <span>ML新手</span>
+                        </div>
+                        <div class="achievement" id="ach-week-streak" data-title="一周坚持" data-desc="连续学习7天">
+                            <i class="fas fa-fire"></i>
+                            <span>一周坚持</span>
+                        </div>
+                        <div class="achievement" id="ach-competitor" data-title="比赛选手" data-desc="完成比赛策略学习">
+                            <i class="fas fa-trophy"></i>
+                            <span>比赛选手</span>
+                        </div>
+                        <div class="achievement" id="ach-deep-learner" data-title="深度学习者" data-desc="进入深度学习领域">
+                            <i class="fas fa-brain"></i>
+                            <span>深度学习者</span>
+                        </div>
+                        <div class="achievement" id="ach-kaggle-expert" data-title="Kaggle专家" data-desc="完成全部学习内容">
+                            <i class="fas fa-crown"></i>
+                            <span>Kaggle专家</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 学习时间弹窗 -->
+    <div class="modal" id="studyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>记录学习时长</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>学习时长（小时）</label>
+                    <input type="number" id="studyHours" min="0.5" max="12" step="0.5" value="1">
+                </div>
+                <div class="form-group">
+                    <label>学习内容</label>
+                    <select id="studyTopic">
+                        <option value="Python 基础">Python 基础</option>
+                        <option value="NumPy 学习">NumPy 学习</option>
+                        <option value="Pandas 数据处理">Pandas 数据处理</option>
+                        <option value="数据可视化">数据可视化</option>
+                        <option value="机器学习理论">机器学习理论</option>
+                        <option value="模型训练实践">模型训练实践</option>
+                        <option value="Kaggle 比赛">Kaggle 比赛</option>
+                        <option value="深度学习">深度学习</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>笔记（可选）</label>
+                    <textarea id="studyNote" rows="3" placeholder="记录今天的学习心得..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveStudyLog()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 通知 -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
